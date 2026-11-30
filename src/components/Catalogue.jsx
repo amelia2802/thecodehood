@@ -3,6 +3,7 @@ import Search from "../utilities/Search";
 import DisplayCard from "../utilities/DisplayCard";
 import CircularProgress from '@mui/material/CircularProgress';
 import SubmitForm from "../utilities/SubmitForm";
+import FilterTooltip from "../utilities/FilterTooltip";
 
 export default function Catalouge({ref}){
 
@@ -56,6 +57,7 @@ export default function Catalouge({ref}){
                 <h3 className="text-3xl text-center font-semibold">Explore Tech Communities</h3>
                 <p>From online worlds to real-world connections.</p>
                 <Search onSearch={setSearchLocation}/>
+                <FilterTooltip />
             </div>
 
             {loading && (

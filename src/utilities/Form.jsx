@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { FormControl, FormHelperText, Input, InputLabel, FormControlLabel, FormLabel, Radio, RadioGroup, TextField, Alert} from '@mui/material';
+import {FormGroup, FormControl, FormHelperText, Input, InputLabel, FormControlLabel, FormLabel, Radio, RadioGroup, TextField, Alert, Checkbox} from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 import { validateCommunitySubmission } from './validation';
 
@@ -10,8 +10,17 @@ export default function Form() {
     const globalId = React.useId();
     const initialValues = {
         name:'', city:'', state:'', zip:'', country:'',
-        type:'',description:'',isGlobal:'',website:'',contact:'',image_url:''
+        type:'',description:'',isGlobal:'',website:'',contact:'',image_url:'',
+        technologies:[]
     };
+
+    const technologyOption = [
+        "Frontend",
+        "AI/ML",
+        "Cloud",
+        "Backend",
+        "Leardership",
+    ]
 
     const [values, setValues] = React.useState(initialValues);
     const [errors, setErrors] = React.useState({});
@@ -29,6 +38,16 @@ export default function Form() {
         setValues((prev)=>({
             ...prev,
             [name]: value
+        }));
+    };
+
+    const handleTechnologyChange = (e) =>{
+        const {value,checked} = e.target;
+
+        setValues((prev)=>({
+            ...prev,
+            technologies:checked ? [...prev.technologies,value]
+            : prev.technologies.filter((technology)=> technology !== value)
         }));
     };
 
@@ -256,6 +275,30 @@ export default function Form() {
                 variant="standard" 
                 multiline 
             />
+            <FormControl error={visited.technologies && Boolean(errors.technologies)}>
+                <FormLabel id="technologies">Tools/Techologies</FormLabel>
+                <FormGroup>
+                    {technologyOption.map((technology)=>{
+                        return(
+                            <FormControlLabel key={technology} control={
+                                <Checkbox 
+                                    name="technologies"
+                                    value={technology}
+                                    checked={values.technologies.includes(technology)}
+                                    onChange={handleTechnologyChange}
+                                />}
+                                label={technology}
+                            />
+                        );
+                    })}
+                </FormGroup>
+                <FormHelperText id="yechnologies">
+                    {visited.technologies && errors.technologies
+                        ? errors.technologies
+                        : "Check what technologies or tools are talked about"
+                    }
+                </FormHelperText>
+            </FormControl>
             <FormControl error={visited.isGlobal && Boolean(errors.isGlobal)}>
                 <FormLabel id={`${globalId}-label`}>Is Global?</FormLabel>
                 <RadioGroup
