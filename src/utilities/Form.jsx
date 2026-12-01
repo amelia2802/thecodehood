@@ -63,6 +63,8 @@ export default function Form() {
         setErrors(validationErrors);
     }
 
+    
+
     const handleSubmit =  async(e)=>{
         e.preventDefault();
 
@@ -86,6 +88,7 @@ export default function Form() {
             });
             return;
         }
+        console.log("Sending:", values);
 
         try{
             const response = await fetch(

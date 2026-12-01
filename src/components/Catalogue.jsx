@@ -68,13 +68,6 @@ export default function Catalouge({ref}){
 
             {error && <p className="text-red-500 text-center">{error}</p>}
 
-            {!loading && !error && communities.length===0 && (
-                <div className="flex flex-col items-center justify-center gap-2">
-                    <p>No communities have been added in your location.</p>
-                    <SubmitForm />
-                </div>
-            )}
-
             {filteredCommunities.length > 0 ? (            
                 <div className="flex flex-col gap-4 md:grid md:grid-cols-3 md:gap-8">
                     {filteredCommunities.map((community)=> {

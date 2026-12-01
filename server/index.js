@@ -35,11 +35,12 @@ app.post("/api/communities",async(req,res)=>{
             isGlobal,
             website,
             contact,
-            image_url
+            image_url,
+            technologies
         } = req.body;
 
         if(!name || !country || !type || !website || !contact || 
-            !["yes","no"].includes(isGlobal)
+            !["yes","no"].includes(isGlobal) || !Array.isArray(technologies)
         ){
             return res.status(400).json({
                 message: "Please provide all required fields"
@@ -48,8 +49,8 @@ app.post("/api/communities",async(req,res)=>{
 
         const query = `
             INSERT INTO communities
-            (name,city,state,zip,country,type,description,is_global,website,contact,image_url)
-            VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+            (name,city,state,zip,country,type,description,is_global,website,contact,image_url,technologies)
+            VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
             RETURNING *
         `;
 
@@ -64,7 +65,8 @@ app.post("/api/communities",async(req,res)=>{
             isGlobal === "yes",
             website,
             contact,
-            image_url || "https://images.pexels.com/photos/8344694/pexels-photo-8344694.jpeg"
+            image_url || "https://images.pexels.com/photos/8344694/pexels-photo-8344694.jpeg",
+            technologies
         ];
 
         const result = await pool.query(query, values);
