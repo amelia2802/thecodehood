@@ -11,11 +11,20 @@ export default function Catalouge({ref}){
     const [loading,setLoading] = useState(true);
     const [error,setError] = useState("");
     const [searchLocation, setSearchLocation] = useState("");
+    const [selectedTech, setSelectedTech] = useState([]);
+    const [globalFilter,setGlobalFilter] = useState("all");
+
+    
+    const availableTechnologies = [
+        ...new Set(
+            communities.flatMap((community)=> community.technologies || [])
+        )
+    ].sort();
 
     const filteredCommunities = communities.filter((community)=>{
-        const query = searchLocation.toLowerCase();
+        const query = searchLocation.trim().toLowerCase();
 
-        return[
+        const matchesLocation = [
             community.city,
             community.state,
             community.country,
@@ -23,6 +32,18 @@ export default function Catalouge({ref}){
         ].some((location)=>
             String(location || "").toLowerCase().includes(query)
         );
+
+        const communityTech = community.technologies || [];
+
+        const matchedTech = selectedTech.length === 0 || selectedTech.some((technology)=>
+            communityTech.includes(technology)
+        )
+
+        const matchedGlobal = globalFilter === "all" ||
+            (globalFilter === "global" && community.is_global === true) ||
+            (globalFilter === "local" && community.is_global === false)
+
+        return matchesLocation && matchedTech && matchedGlobal;
     });
 
     useEffect(()=>{
@@ -57,7 +78,13 @@ export default function Catalouge({ref}){
                 <h3 className="text-3xl text-center font-semibold">Explore Tech Communities</h3>
                 <p>From online worlds to real-world connections.</p>
                 <Search onSearch={setSearchLocation}/>
-                <FilterTooltip />
+                <FilterTooltip 
+                    options={availableTechnologies}
+                    selectedTech={selectedTech}
+                    setSelectedTech={setSelectedTech}
+                    globalFilter={globalFilter}
+                    setGlobalFilter={setGlobalFilter}
+                />
             </div>
 
             {loading && (
@@ -68,31 +95,34 @@ export default function Catalouge({ref}){
 
             {error && <p className="text-red-500 text-center">{error}</p>}
 
-            {filteredCommunities.length > 0 ? (            
+            {!loading && !error && (
+                filteredCommunities.length > 0 ? (            
                 <div className="flex flex-col gap-4 md:grid md:grid-cols-3 md:gap-8">
                     {filteredCommunities.map((community)=> {
-                    return(
-                        <DisplayCard 
-                            key={community.id} 
-                            img={community.image_url} 
-                            title={community.name} 
-                            city={community.city} 
-                            state={community.state}
-                            country={community.country}
-                            format={community.type}
-                            details={community.description} 
-                            url={community.website} 
-                            contact={community.contact} 
-                        />
+                        return(
+                            <DisplayCard 
+                                key={community.id} 
+                                img={community.image_url} 
+                                title={community.name} 
+                                city={community.city} 
+                                state={community.state}
+                                country={community.country}
+                                format={community.type}
+                                details={community.description} 
+                                url={community.website} 
+                                contact={community.contact} 
+                            />
+                        )
+                    })}
+                </div>
+                    ) : (
+                        <div className="flex flex-col items-center justify-center gap-2">
+                            <p>No communities have been added in {searchLocation.toUpperCase()}.</p>
+                            <SubmitForm />
+                        </div>
                     )
-                })}
-            </div>
-                ) : (
-                    <div className="flex flex-col items-center justify-center gap-2">
-                        <p>No communities have been added in {searchLocation.toUpperCase()}.</p>
-                        <SubmitForm />
-                    </div>
-                )}
+                )
+            }
         </section>
     )
 }
