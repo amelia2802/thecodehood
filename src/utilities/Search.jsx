@@ -1,5 +1,5 @@
 import {useState} from "react";
-import { IoSearchOutline, IoCloseCircleOutline, IoLocationOutline } from "react-icons/io5";
+import { IoSearchOutline, IoCloseCircleOutline } from "react-icons/io5";
 export default function Search({onSearch}) {
 
     const [searchLocation, setSearchLocation] = useState("");
@@ -43,23 +43,13 @@ export default function Search({onSearch}) {
                         </button>
 
                         <button
-                            type="button"
-                            aria-label="Use browser location"
-                            title="Find communities near me"
-                            className={`p-1.5 text-[#5A321A] hover:bg-[#8b5b30]/10 rounded-full transition-colors cursor-pointer "animate-spin opacity-50"
-                            `}
+                            type="submit"
+                            aria-label="Submit search"
+                            title="Search"
+                            className="flex items-center justify-center rounded-full bg-[#5A321A] hover:bg-[#402413] text-[#e3ddd7] p-1.5 transition-colors cursor-pointer shadow-xs"
                         >
-                            <IoLocationOutline className="text-lg" />
+                            <IoSearchOutline className="text-lg" />
                         </button>
-
-                    <button
-                        type="submit"
-                        aria-label="Submit search"
-                        title="Search"
-                        className="flex items-center justify-center rounded-full bg-[#5A321A] hover:bg-[#402413] text-[#e3ddd7] p-1.5 transition-colors cursor-pointer shadow-xs"
-                    >
-                        <IoSearchOutline className="text-lg" />
-                    </button>
                 </div>
             </div>
         </form>

@@ -9,7 +9,7 @@ export default function Header({ onClick }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return (
-        <header className="sticky top-0 z-10 text-lg backdrop-blur-sm md:px-8">
+        <header className="relative top-0 z-10 text-lg md:px-8">
             <div className="flex items-center justify-between gap-3">
                 <button
                     type="button"
